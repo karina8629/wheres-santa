@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where's Santa?</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<!-- loading -->
+<div id="loading" class="screen">
+  <div class="title-small">Where's Santa?</div><div class="zh">圣诞老人去哪儿了？</div>
+  <div class="bar"><div id="barfill"></div></div>
+  <div id="loadtxt">Loading the North Pole… · 正在加载北极…</div>
+</div>
+
+<!-- start -->
+<div id="start" class="screen hidden">
+  <div class="title">Where's Santa?</div>
+  <div class="title-zh">圣诞老人去哪儿了？</div>
+  <div class="subtitle">A cozy detective game in one room<span class="zh">一个房间里的温馨侦探游戏</span></div>
+  <button id="playBtn" class="btn big">Play · 开始</button>
+  <div class="credit">3D models &amp; elf made with V2Fun AI 3D modeling · 3D模型与小精灵由V2Fun AI 3D建模制作</div>
+</div>
+
+<!-- phone (intro + finale) -->
+<div id="phone" class="overlay hidden">
+  <div class="phone">
+    <div class="phone-notch"></div>
+    <div class="phone-head"><span id="phoneAvatar" class="avatar">🧝</span><span id="phoneName">Head Elf</span></div>
+    <div id="chat" class="chat"></div>
+    <button id="phoneBtn" class="btn">OK</button>
+  </div>
+</div>
+
+<!-- HUD -->
+<div id="hud" class="hidden">
+  <div id="goal">Santa's laptop is open but locked. <b>Find the password.</b><span class="zh">圣诞老人的笔记本电脑开着，但上了锁。<b>找到密码！</b></span></div>
+  <div id="journal">
+    <div class="jt">Clues · 线索</div>
+    <div class="ji" data-k="letter">✉️ <span>???</span></div>
+    <div class="ji" data-k="shelf">🎁 <span>???</span></div>
+    <div class="ji" data-k="map">🗺️ <span>???</span></div>
+    <div class="ji" data-k="prints">👢 <span>???</span></div>
+    <div class="ji" data-k="byte">🐰 <span>???</span></div>
+  </div>
+  <div id="help">Drag to look around · Scroll to zoom toward the cursor · Double-click to fly close · Right-drag to move · Click the floor to walk · Click objects to inspect<span class="zh">拖动环视 · 滚轮向光标缩放 · 双击靠近查看 · 右键拖动平移 · 点击地板行走 · 点击物品查看</span></div>
+  <button id="backBtn" class="btn small hidden">↩ Back · 返回</button>
+  <button id="eyeBtn" class="btn small">👁 Elf view · 小精灵视角</button>
+</div>
+<div id="tip" class="hidden"></div>
+<div id="caption" class="hidden"><div id="capText"></div></div>
+
+<!-- letter -->
+<div id="letter" class="overlay hidden">
+  <div class="paper">
+    <div class="hand">
+      <p>Dear Santa,</p>
+      <p>I love making 3D worlds on <b>V2Fun</b>,<br>but I ran out of credits.</p>
+      <p>Could you please bring me<br>some credits for Christmas?</p>
+      <p>I promise to make something amazing!</p>
+      <p class="sign">Love, Alex ♡</p>
+    </div>
+    <div class="doodle">🏠 ⭐ 🎄</div>
+  </div>
+  <div class="trans">亲爱的圣诞老人：我喜欢在<b>V2Fun</b>上创作3D世界，可是我的积分用完了。圣诞节能送我一些积分吗？我保证会做出很棒的作品！爱你的Alex</div>
+  <button class="btn closeBtn">Close · 关闭</button>
+</div>
+
+<!-- laptop -->
+<div id="laptop" class="overlay hidden">
+  <div class="laptop">
+    <div class="screen-area">
+      <div id="lock" class="lock">
+        <div class="lockAvatar">🎅</div>
+        <div class="lockName">Santa</div>
+        <input id="pw" type="password" placeholder="Password · 密码" autocomplete="off" spellcheck="false">
+        <div id="pwMsg" class="pwMsg">Hint: who are the gifts for?<span class="zh">提示：这些礼物是送给谁的？</span></div>
+        <button id="pwBtn" class="btn small">Unlock · 解锁</button>
+      </div>
+      <div id="site" class="site hidden"><img src="screen_hackathon.png" alt="V2Fun hackathon page"></div>
+    </div>
+    <div class="laptop-base"></div>
+  </div>
+  <button class="btn closeBtn" id="laptopClose">Close · 关闭</button>
+</div>
+
+<!-- end -->
+<div id="end" class="screen hidden">
+  <div class="title">You found Santa!</div>
+  <div class="title-zh">你找到圣诞老人了！</div>
+  <div class="subtitle">He's at the V2Fun AI 3D Hackathon in Shanghai,<br>winning credits for Alex. Back before Christmas!<span class="zh">他在上海的V2Fun AI 3D黑客松，为Alex赢取积分。圣诞节前一定回来！</span></div>
+  <button id="againBtn" class="btn big">Play again · 再玩一次</button>
+</div>
+
+<script src="misc.js"></script>
+<script src="house.js"></script>
+<script src="elf_anim.js"></script>
+<script src="objects_1.js"></script>
+<script src="objects_2.js"></script>
+<script src="rabbit.js"></script>
+<script src="santa_holo.js"></script>
+<script src="game.bundle.js"></script>
+</body>
+</html>
